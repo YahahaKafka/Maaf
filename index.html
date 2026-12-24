@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surat buat kamu</title>
+<meta name="claude:search" content="Surat permintaan maaf interaktif berbentuk amplop. Buka amplopnya, baca suratnya, lalu pilih jawaban.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#c9d8e8;--paper:#fffdf8;--ink:#23324a;--env:#5d7ba6;--flap:#4a668f;--seal:#b83b52}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141d2e;--paper:#222e45;--ink:#eef2fa;--env:#41597f;--flap:#54709c;--seal:#d4566d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141d2e;--paper:#222e45;--ink:#eef2fa;--env:#41597f;--flap:#54709c;--seal:#d4566d}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:Kalam,cursive;padding:24px 16px}
+button{font:inherit;cursor:pointer;border-radius:8px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#env{position:relative;width:min(340px,100%);aspect-ratio:3/2;border:0;background:var(--env);padding:0;box-shadow:0 16px 30px #0003}
+#env::before{content:"";position:absolute;inset:0;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 58%);border-radius:8px}
+#env span{position:absolute;left:50%;top:56%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-size:30px}
+#env small{position:absolute;bottom:14px;left:0;right:0;color:#fff;font-size:17px}
+#letter{width:min(440px,100%);background:var(--paper);padding:32px 26px;border-radius:4px;box-shadow:0 16px 30px #0003;font-size:19px;line-height:32px}
+[hidden]{display:none!important}
+h1{font-size:28px;margin:0 0 12px}
+.sign{text-align:right}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row button{flex:1;min-width:130px;padding:10px;border:2px solid var(--seal);background:transparent;color:var(--ink)}
+.row #yes{background:var(--seal);color:#fff}
+#reply{min-height:32px;font-weight:700}
+@media (prefers-reduced-motion:no-preference){#letter{animation:up .7s ease-out}@keyframes up{from{opacity:0;transform:translateY(40px)}}}
+.bubble{position:fixed;bottom:-60px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;pointer-events:none;z-index:2;animation:fly 3.5s ease-in forwards}
+@keyframes fly{to{transform:translateY(-115vh)}}
+dialog{width:min(340px,90%);border:0;border-radius:8px;padding:28px 22px;background:var(--paper);color:var(--ink);text-align:center;font-size:20px;box-shadow:0 20px 50px #0006}
+dialog::backdrop{background:#0008}
+dialog button{border:0;background:var(--seal);color:#fff;padding:8px 28px}
+@media (prefers-reduced-motion:reduce){.bubble{display:none}}
+</style>
+</head>
+<body>
+<button id="env"><span>♥</span><small>Ketuk buat buka surat</small></button>
+<main id="letter" hidden>
+  <h1>Hai kamu,</h1>
+  <p>Tadi kamu lagi excited banget cerita. Aku malah bercanda, dan itu bikin hati kamu sakit.</p>
+  <p>Aku minta maaf. Harusnya aku dengerin dulu dan ikut seneng bareng kamu.</p>
+  <p>Kalau kamu masih mau cerita, aku mau dengerin sampai selesai.</p>
+  <p>Oh iya, trip September nanti main ke rumahku, yah?</p>
+  <p class="sign">Dari aku, yang nyesel</p>
+  <div class="row">
+    <button id="yes">Iya, dimaafin</button>
+    <button id="no">Masih kesel</button>
+  </div>
+  <p id="reply" aria-live="polite"></p>
+</main>
+<dialog id="pop">
+  <h1>Makasih yaa ♥</h1>
+  <p>Aku seneng banget udah dimaafin. Aku janji lebih dengerin kamu.</p>
+  <p>Sampai ketemu di rumahku pas trip September. Ceritain semuanya, aku siap dengerin.</p>
+  <form method="dialog"><button>Oke</button></form>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+$('env').onclick=()=>{$('env').hidden=true;$('letter').hidden=false};
+const sorry=['Maaf yaa, aku beneran nyesel.','Harusnya tadi aku dengerin, bukan bercanda.','Aku sedih udah bikin kamu sedih.','Kamu boleh kesel kok. Aku tetap minta maaf.','Aku pengen denger cerita kamu dari awal.','Gapapa, ambil waktu kamu dulu. Aku tunggu.'];
+let n=0;
+$('no').onclick=()=>$('reply').textContent=sorry[n++%sorry.length];
+$('yes').onclick=()=>{
+  $('reply').textContent='';
+  for(let i=0;i<30;i++){
+    const b=document.createElement('span'),s=20+Math.random()*30;
+    b.className='bubble';b.textContent='♥';
+    b.style.cssText=`left:${Math.random()*90}%;width:${s}px;height:${s}px;font-size:${s/2}px;animation-delay:${Math.random()*1.5}s`;
+    b.onanimationend=()=>b.remove();
+    document.body.append(b);
+  }
+  $('pop').showModal();
+};
+</script>
+</body>
+</html>
